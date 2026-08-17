@@ -22,7 +22,18 @@ const schema = {
     addressCountry: "US",
   },
   geo: { "@type": "GeoCoordinates", latitude: 33.2094, longitude: -117.3125 },
-  areaServed: { "@type": "AdministrativeArea", name: "San Diego County, CA" },
+  areaServed: [
+    { "@type": "City", name: "Oceanside" },
+    { "@type": "City", name: "Carlsbad" },
+    { "@type": "City", name: "Vista" },
+    { "@type": "City", name: "San Marcos" },
+    { "@type": "City", name: "Encinitas" },
+    { "@type": "AdministrativeArea", name: "San Diego County, CA" },
+  ],
+  // TODO(ryan): add openingHoursSpecification once office hours are confirmed, e.g.
+  // openingHoursSpecification: [{ "@type": "OpeningHoursSpecification",
+  //   dayOfWeek: ["Monday","Tuesday","Wednesday","Thursday","Friday"],
+  //   opens: "09:00", closes: "17:00" }],
   founder: {
     "@type": "Person",
     "@id": `${SITE}/meet-ryan-sims/#ryan-sims`,

@@ -10,7 +10,7 @@ const PAGES = [
   { path: "/discovery-call/", priority: "0.6" },
 ];
 
-const LASTMOD = "2026-07-29";
+const LASTMOD = "2026-12-03"; // bump when page content changes
 
 export function GET({ site }) {
   const SITE = site.origin;

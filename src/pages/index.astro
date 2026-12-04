@@ -13,6 +13,28 @@ const schema = {
     "San Diego area CPA and accounting service providing year-round tax planning, tax preparation, bookkeeping, and business advisory for small business owners.",
   image: `${SITE}/assets/img/IMG_Home-Ryan_1200x1500webp.webp`,
   telephone: "+1-760-205-0625",
+  email: "ryan@proactive-at.com",
+  // Profiles that search engines and AI assistants use to confirm this is the
+  // same business across the web.
+  // TODO(ryan): add the Google Business Profile, Yelp, and chamber directory URLs.
+  sameAs: [
+    "https://www.linkedin.com/company/proactive-accounting-and-tax-l-l-c/",
+  ],
+  knowsAbout: [
+    "Tax preparation",
+    "Tax planning",
+    "Small business accounting",
+    "Bookkeeping",
+    "S corporation election",
+    "LLC tax structuring",
+    "IRS representation",
+    "QuickBooks Online",
+  ],
+  memberOf: [
+    { "@type": "Organization", name: "Oceanside Chamber of Commerce" },
+    { "@type": "Organization", name: "Carlsbad Chamber of Commerce" },
+    { "@type": "Organization", name: "BNI" },
+  ],
   address: {
     "@type": "PostalAddress",
     streetAddress: "3605 Ocean Ranch Blvd, Suite 202",
@@ -52,16 +74,26 @@ const schema = {
     ],
   },
 };
+
+const website = {
+  "@context": "https://schema.org",
+  "@type": "WebSite",
+  "@id": `${SITE}/#website`,
+  name: "Proactive Accounting & Tax",
+  url: `${SITE}/`,
+  inLanguage: "en-US",
+  publisher: { "@id": `${SITE}/#business` },
+};
 ---
 <BaseLayout
-  title="Home - Proactive Accounting & Tax"
-  description="Your business deserves a tax partner. And not just in April. Proactive Accounting & Tax is your San Diego area based CPA and accounting service providing tax planning, bookkeeping, and advisory for small business owners."
+  title="Oceanside CPA & Tax Planning for Small Business - Proactive Accounting & Tax"
+  description="Oceanside CPA serving San Diego County small business owners with year-round tax planning, tax preparation, bookkeeping, and advisory. Book a free discovery call."
   path="/"
   ogDescription="Your business deserves a tax partner. And not just in April."
-  ogImage="/assets/img/IMG_Home-Woman_960x1200.webp"
 >
   <Fragment slot="head">
     <script is:inline type="application/ld+json" set:html={JSON.stringify(schema)} />
+    <script is:inline type="application/ld+json" set:html={JSON.stringify(website)} />
   </Fragment>
 
   <!-- ======================= Hero ======================= -->

@@ -6,7 +6,8 @@
 //   description    — meta description
 //   path           — page path with trailing slash (e.g. "/contact/"); builds canonical + og:url
 //   ogDescription  — og:description (defaults to description)
-//   ogImage        — absolute og:image URL (optional)
+//   ogImage        — og:image, site-relative or absolute (defaults to the 1200x630 share image)
+//   crumb          — breadcrumb name (defaults to the part of the title before " - ")
 //   noindex        — true for pages that should not be indexed
 //
 // Extra per-page <head> content (e.g. JSON-LD) goes in <Fragment slot="head">.
@@ -20,22 +21,22 @@ const {
   description,
   path,
   ogDescription = description,
-  ogImage,
+  // Landscape 1200x630 JPG: the size/format every social + chat preview
+  // (Facebook, LinkedIn, X, iMessage, Slack) renders without cropping.
+  ogImage = "/assets/img/og-share_1200x630.jpg",
+  crumb = title.split(" - ")[0],
   noindex = false,
 } = Astro.props;
 const canonical = SITE + path;
-// ogImage is passed site-relative (e.g. "/assets/img/x.webp"); absolutize here.
-const ogImageUrl = ogImage && (ogImage.startsWith("http") ? ogImage : SITE + ogImage);
+const ogImageUrl = ogImage.startsWith("http") ? ogImage : SITE + ogImage;
 
 // BreadcrumbList JSON-LD for interior pages (all are one level deep).
-// The crumb name is the page part of the title, i.e. everything before
-// the " - Proactive Accounting & Tax" suffix.
 const breadcrumbs = path !== "/" && {
   "@context": "https://schema.org",
   "@type": "BreadcrumbList",
   itemListElement: [
     { "@type": "ListItem", position: 1, name: "Home", item: `${SITE}/` },
-    { "@type": "ListItem", position: 2, name: title.split(" - ")[0], item: canonical },
+    { "@type": "ListItem", position: 2, name: crumb, item: canonical },
   ],
 };
 ---
@@ -47,13 +48,21 @@ const breadcrumbs = path !== "/" && {
   <title>{title}</title>
   <meta name="description" content={description}>
   <link rel="canonical" href={canonical}>
-  {noindex && <meta name="robots" content="noindex, follow">}
+  <meta name="robots" content={noindex ? "noindex, follow" : "index, follow, max-image-preview:large, max-snippet:-1"}>
   <meta property="og:type" content="website">
+  <meta property="og:locale" content="en_US">
   <meta property="og:title" content={title}>
   <meta property="og:description" content={ogDescription}>
   <meta property="og:url" content={canonical}>
   <meta property="og:site_name" content="Proactive Accounting &amp; Tax">
-  {ogImageUrl && <meta property="og:image" content={ogImageUrl}>}
+  <meta property="og:image" content={ogImageUrl}>
+  <meta property="og:image:alt" content="Ryan D. Sims, CPA, EA, MBA — Proactive Accounting & Tax">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content={title}>
+  <meta name="twitter:description" content={ogDescription}>
+  <meta name="twitter:image" content={ogImageUrl}>
+  <link rel="alternate" type="text/plain" href="/llms.txt" title="LLM-readable summary of this site">
+  <link rel="sitemap" type="application/xml" href="/sitemap.xml">
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
   <link rel="icon" href="/favicon.ico" sizes="32x32">
   <link rel="apple-touch-icon" href="/apple-touch-icon.png">

@@ -1,13 +1,38 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
+
+const SITE = Astro.site.origin;
+const provider = { "@id": `${SITE}/#business` };
+const areaServed = { "@type": "AdministrativeArea", name: "San Diego County, CA" };
+const services = [
+  ["Tax Preparation & Compliance", "Individual and business tax returns, federal and state compliance in all 50 states, and IRS and state correspondence support."],
+  ["Proactive Tax Planning", "Year-round tax planning to legally reduce tax liability: timing income and expenses, identifying deductions and credits early, and planning for growth and major changes."],
+  ["Accounting & Bookkeeping", "Bookkeeping performed in-house or through vetted partners, always coordinated with tax strategy and overseen by the CPA."],
+  ["Business Advisory & Entity Structuring", "LLC vs. S-Corp considerations, business structure changes, and owner compensation planning."],
+];
+const schema = {
+  "@context": "https://schema.org",
+  "@graph": services.map(([name, description]) => ({
+    "@type": "Service",
+    name,
+    description,
+    serviceType: name,
+    provider,
+    areaServed,
+    url: `${SITE}/tax-accounting-services/`,
+  })),
+};
 ---
 <BaseLayout
-  title="Tax + Accounting Services - Proactive Accounting & Tax"
-  description="Tax preparation, proactive tax planning, accounting, and business advisory for individuals and small business owners in the San Diego area — services designed to reduce stress, not create it."
+  title="Tax Preparation, Planning & Bookkeeping in Oceanside, CA - Proactive Accounting & Tax"
+  crumb="Tax + Accounting Services"
+  description="Tax preparation, year-round tax planning, bookkeeping, and business advisory for individuals and small businesses in Oceanside and San Diego County."
   path="/tax-accounting-services/"
   ogDescription="Designed to reduce stress — not create it."
-  ogImage="/assets/img/IMG_Services_first_1400.webp"
 >
+  <Fragment slot="head">
+    <script is:inline type="application/ld+json" set:html={JSON.stringify(schema)} />
+  </Fragment>
   <!-- ======================= Page hero ======================= -->
   <section class="page-hero">
     <div class="container">

@@ -50,10 +50,11 @@ The domain lives in exactly one place: **`site` in `astro.config.mjs`**.
 Canonical URLs, Open Graph tags, JSON-LD schema, `sitemap.xml`, `robots.txt`,
 and `llms.txt` all derive from it at build time (the latter three are generated
 by `src/pages/*.txt.js` / `*.xml.js` endpoints). Currently
-`https://atproactive.com` during the 60-day registrar lock on proactive-at.com;
-when the lock expires, change that one line back to `https://proactive-at.com`
-and rebuild. Email addresses (`ryan@proactive-at.com`) are unrelated to the
-site domain and hardcoded where they appear.
+`https://proactive-at.com`. `atproactive.com` (used during the 60-day Wix
+registrar lock) now only 301-redirects to proactive-at.com via a Cloudflare
+Redirect Rule on the atproactive.com zone. Email addresses
+(`ryan@proactive-at.com`) are unrelated to the site domain and hardcoded where
+they appear.
 
 ## Local development
 
